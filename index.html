@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl"><head><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.bip=e})</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>تعرف على الإسلام</title>
+<meta name="description" content="تعرف على الإسلام: أحاديث مصورة ومقاطع للتعريف بالإسلام بخمس لغات.">
+<!-- الصق هنا علامة التحقق من Google Search Console -->
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f6b52">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -244,10 +246,11 @@ async function signIn(create){const n=$('#n').value.trim(),e=$('#e').value.trim(
 if(e.length>30||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return alertBox(t('badmail'));
 if(n&&(n.length<4||n.length>30))return alertBox(t('rule',{a:4,b:30}));
 if((w||create)&&(w.length<6||w.length>30))return alertBox(t('pw6'));
-if(!sb||!navigator.onLine)return alertBox(t('offline'));
+if(!sb)return alertBox(!window.supabase?t('offline'):db.lang=='ar'?'التطبيق غير مربوط بـ Supabase: ضع رابط المشروع والمفتاح العام في ملف config.js':'Supabase is not configured: add the project URL and public key in config.js');
 const meta={name:n},back=location.origin;
-const{data,error}=create?await sb.auth.signUp({email:e,password:w,options:{data:meta,emailRedirectTo:back}}):w?await sb.auth.signInWithPassword({email:e,password:w}):await sb.auth.signInWithOtp({email:e,options:{data:meta,emailRedirectTo:back}});
-if(error)return alertBox(t('bad'));
+let data,error;try{({data,error}=create?await sb.auth.signUp({email:e,password:w,options:{data:meta,emailRedirectTo:back}}):w?await sb.auth.signInWithPassword({email:e,password:w}):await sb.auth.signInWithOtp({email:e,options:{data:meta,emailRedirectTo:back}}));
+}catch(x){error=x}
+if(error)return alertBox(/fetch|network/i.test(error.message)?t('offline'):t('bad')+'<br><small dir="ltr">'+String(error.message).replace(/[<>&]/g,'')+'</small>');
 creating=false;if(data.session)start(data.session.user,w);else alertBox(t('mailsent'))}
 async function leave(remove){const me=db.me;if(uid){if(!sb||!navigator.onLine)return alertBox(t('offline'));if(remove){const{error}=await sb.rpc('delete_my_account');if(error)return alertBox(t('bad'))}else await sync();await sb.auth.signOut({scope:'local'})}
 keys.forEach(k=>delete db[k]?.[me]);Object.assign(db,{users:{},me:null,acc:null,owner:null,dirty:false,last:0});uid=null;h=0;eye=false;save(false);$('#app').innerHTML='';auth()}
@@ -292,7 +295,9 @@ it:['Installa l’app sul telefono','Tocca qui per installare','App installata',
 'Privacy','Con un account, email, nome, preferiti e cronologia sono salvati in Supabase; Supabase Auth gestisce la password, con hash. Il dispositivo conserva un token di accesso e una copia offline. Niente pubblicità né analisi. I video si aprono su YouTube secondo le sue regole. Puoi eliminare l’account in «Il mio account».',
 'Regole','Usa l’app con rispetto. È un’introduzione, non una fatwa: chiedi ai sapienti e verifica le fonti citate.']};
 const w=()=>W[db.lang]||W.ar;
-const installed=()=>['fullscreen','standalone','minimal-ui'].some(m=>matchMedia(`(display-mode: ${m})`).matches&&(m!='fullscreen'||!document.fullscreenElement))||navigator.standalone===true;
+const APP=['fullscreen','standalone','minimal-ui'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
+const installed=()=>APP;
+if(APP)addEventListener('click',()=>{const r=document.documentElement;if(!document.fullscreenElement)r.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{})},true);
 const card=()=>installed()||!window.bip?'':`<button class="ins" id="ic">${logo(52)}<span><b>${w()[0]}</b><small>${w()[1]}</small></span><i><svg class="i dl" viewBox="0 0 24 24"><path class="ar" d="M12 4v10M8 10.500l4 4 4-4"/><path d="M5 16v2a2.500 2.500 0 002.500 2.500h9A2.500 2.500 0 0019 18v-2"/></svg></i></button>`;
 const home=views.home;views.home=()=>home().replace('<button class="tile"',()=>card()+'<button class="tile"');
 function terms(){document.getElementById('tm')?.remove();if(!db.me||db.acc===db.me)return;const x=w(),d=document.createElement('div');d.id='tm';
