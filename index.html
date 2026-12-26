@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl"><head><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.bip=e})</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>تعرف على الإسلام</title>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f6b52">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:search" content="تطبيق للتعرف على الإسلام بخمس لغات: أحاديث مصورة تقلب بالسحب وفيديوهات دينية وأقسام تعلم أكثر ويستفتونك وإعدادات ووضع داكن.">
@@ -86,7 +87,7 @@ body[data-mode=dark] .frame img{filter:brightness(.86)}
 #ui input{flex:1;margin:0;padding:0;accent-color:var(--au)}
 #x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px}
 .hide{display:none!important}
-</style></head><body>
+</style><style>*{-webkit-tap-highlight-color:transparent}button:active,a:active{filter:brightness(.94)}</style></head><body>
 <main id="app"></main><nav id="nav"></nav><div id="modal" role="dialog"></div>
 <div id="player"><button id="x"></button><div id="stage"></div><h2 class="c" id="pt"></h2><div id="ui"><button id="pp"></button><input id="bar" type="range" max="100" step="0.1" value="0"><button id="like"></button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script>
@@ -291,19 +292,16 @@ it:['Installa l’app sul telefono','Tocca qui per installare','App installata',
 'Privacy','Con un account, email, nome, preferiti e cronologia sono salvati in Supabase; Supabase Auth gestisce la password, con hash. Il dispositivo conserva un token di accesso e una copia offline. Niente pubblicità né analisi. I video si aprono su YouTube secondo le sue regole. Puoi eliminare l’account in «Il mio account».',
 'Regole','Usa l’app con rispetto. È un’introduzione, non una fatwa: chiedi ai sapienti e verifica le fonti citate.']};
 const w=()=>W[db.lang]||W.ar;
-const flag=v=>{try{if(v!==undefined)localStorage.setItem('ti_inst',v);return localStorage.getItem('ti_inst')=='1'}catch(e){return false}};
-const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone||flag();
-const card=()=>`<button class="ins" id="ic">${logo(52)}<span><b>${w()[installed()?2:0]}</b><small>${w()[installed()?3:1]}</small></span><i>${installed()?'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>':'<svg class="i dl" viewBox="0 0 24 24"><path class="ar" d="M12 4v10M8 10.500l4 4 4-4"/><path d="M5 16v2a2.500 2.500 0 002.500 2.500h9A2.500 2.500 0 0019 18v-2"/></svg>'}</i></button>`;
+const installed=()=>['fullscreen','standalone','minimal-ui'].some(m=>matchMedia(`(display-mode: ${m})`).matches&&(m!='fullscreen'||!document.fullscreenElement))||navigator.standalone===true;
+const card=()=>installed()||!window.bip?'':`<button class="ins" id="ic">${logo(52)}<span><b>${w()[0]}</b><small>${w()[1]}</small></span><i><svg class="i dl" viewBox="0 0 24 24"><path class="ar" d="M12 4v10M8 10.500l4 4 4-4"/><path d="M5 16v2a2.500 2.500 0 002.500 2.500h9A2.500 2.500 0 0019 18v-2"/></svg></i></button>`;
 const home=views.home;views.home=()=>home().replace('<button class="tile"',()=>card()+'<button class="tile"');
 function terms(){document.getElementById('tm')?.remove();if(!db.me||db.acc===db.me)return;const x=w(),d=document.createElement('div');d.id='tm';
 d.innerHTML=`<div><div style="display:flex">${globe()}</div><div class="c">${logo(84)}<h1>${x[6]}</h1></div><p></p>${[7,9,11,13].map(k=>`<div class="card"><h2 style="font-size:19px">${x[k]}</h2><p>${x[k+1]}</p></div>`).join('')}</div><button id="yes2">✓ ${x[5]}</button>`;
 document.body.append(d);d.querySelector('#yes2').onclick=()=>{db.acc=db.me;save(false);d.remove();tab='home';show();scrollTo(0,0)}}
 const base=show;show=function(){base();terms()};
-document.addEventListener('click',async e=>{if(!e.target.closest('#ic')||installed())return;const ev=window.bip;
-if(!ev)return modal(`${logo(60)}<p class="mut">${w()[4]}</p><button class="b" data-close>${t('ok')}</button>`);
-window.bip=null;try{ev.prompt();await ev.userChoice}catch(x){}});
-addEventListener('appinstalled',()=>{flag('1');window.bip=null;if(db.me)show()});
-addEventListener('beforeinstallprompt',()=>{flag('0');if(tab=='home'&&db.me&&!document.getElementById('tm'))show()});
+document.addEventListener('click',async e=>{if(!e.target.closest('#ic'))return;const ev=window.bip;if(!ev)return;window.bip=null;try{ev.prompt();await ev.userChoice}catch(x){}if(tab=='home')show()});
+addEventListener('appinstalled',()=>{window.bip=null;document.getElementById('ic')?.remove();document.getElementById('inst')?.remove()});
+addEventListener('beforeinstallprompt',()=>{if(tab=='home'&&db.me&&!document.getElementById('tm'))show()});
 if(db.me)show();
 })();
 </script>
