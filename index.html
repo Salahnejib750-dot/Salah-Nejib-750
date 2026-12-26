@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<html lang="ar" dir="rtl"><head><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.bip=e})</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>تعرف على الإسلام</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f6b52">
@@ -149,7 +149,7 @@ const globe=()=>`<button class="globe" id="lg">${I('globe')}<span>${NAMES[L.inde
 const title=()=>`<h1>${t('app')}${db.lang=='en'?'':'<span class="en">Get to Know Islam</span>'}</h1>`;
 function auth(){const keep=['n','e','w'].map(i=>$('#'+i)?.value||'');apply();$('#nav').className='hide';
 const f=(id,k,type)=>`<input id="${id}" type="${type}" placeholder="${t(k)}${k=='mail'?'':' ('+t('opt')+')'}" maxlength="30">`;
-$('#app').innerHTML=`<div style="display:flex">${globe()}</div><div class="c">${logo(100)}${title()}<p class="mut">${t(creating?'newacc':'welcome')}</p></div>${f('n','name','text')+f('e','mail','email')+f('w','pass','password')}<p class="mut">${t('rule',{a:4,b:30})}</p><button class="b" id="go">${t(creating?'create':'login')}</button><button class="b o" id="alt">${t(creating?'back':'create')}</button>${creating?'':`<button class="b o" id="guest">${t('guest')}</button>`}`;
+$('#app').innerHTML=`<div style="display:flex">${globe()}</div><div class="c">${logo(100)}${title()}<p class="mut">${t(creating?'newacc':'welcome')}</p></div>${f('n','name','text')+f('e','mail','email')+f('w','pass','password')}<p class="mut">${t('rule',{a:4,b:30})} ${t('pw6')}.</p><button class="b" id="go">${t(creating?'create':'login')}</button><button class="b o" id="alt">${t(creating?'back':'create')}</button>${creating?'':`<button class="b o" id="guest">${t('guest')}</button>`}`;
 ['n','e','w'].forEach((i,x)=>$('#'+i).value=keep[x]);
 $('#alt').onclick=()=>{creating=!creating;$('#app').innerHTML='';auth()};
 if(!creating)$('#guest').onclick=()=>{db.me='guest';enter()};
@@ -249,11 +249,62 @@ const{data,error}=create?await sb.auth.signUp({email:e,password:w,options:{data:
 if(error)return alertBox(t('bad'));
 creating=false;if(data.session)start(data.session.user,w);else alertBox(t('mailsent'))}
 async function leave(remove){const me=db.me;if(uid){if(!sb||!navigator.onLine)return alertBox(t('offline'));if(remove){const{error}=await sb.rpc('delete_my_account');if(error)return alertBox(t('bad'))}else await sync();await sb.auth.signOut({scope:'local'})}
-keys.forEach(k=>delete db[k]?.[me]);Object.assign(db,{users:{},me:null,owner:null,dirty:false,last:0});uid=null;h=0;eye=false;save(false);$('#app').innerHTML='';auth()}
+keys.forEach(k=>delete db[k]?.[me]);Object.assign(db,{users:{},me:null,acc:null,owner:null,dirty:false,last:0});uid=null;h=0;eye=false;save(false);$('#app').innerHTML='';auth()}
 addEventListener('online',sync);
 let prompt_=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;if(tab=='set'&&db.me)show()});
 document.addEventListener('click',e=>{if(e.target.closest('#inst')){prompt_?.prompt();prompt_=null;e.target.closest('#inst').remove()}});
 try{navigator.serviceWorker?.register('sw.js').catch(()=>{})}catch(x){}
 (async()=>{apply();let s=null;if(sb)try{s=(await sb.auth.getSession()).data.session}catch(x){}
 if(s)start(s.user);else if(db.me=='guest')show();else if(db.users[db.me]&&!navigator.onLine){uid=db.owner;show()}else{db.me=null;auth()}})();
-</script></body></html>
+</script><style>
+.ins{display:flex;gap:12px;align-items:center;width:100%;text-align:start;padding:14px;margin-bottom:12px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--au) 22%,var(--bg)),var(--bg));border:1.5px solid var(--au);box-shadow:0 10px 24px #d4a84b33}
+.ins>svg{flex:none}.ins span{flex:1}.ins small{display:block;color:var(--mut)}.ins i{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#178a68,#0a3d31);color:#f6dc97;border:2px solid var(--au);box-shadow:0 0 0 5px #d4a84b26,0 8px 18px #0a3d3140}.ins i svg.i{width:26px;height:26px;stroke-width:2.2}.dl .ar{animation:dl 1.6s ease-in-out infinite}@keyframes dl{50%{transform:translateY(2.5px)}}
+#tm{position:fixed;inset:0;z-index:4;overflow:auto;background:var(--bg);padding:calc(18px + env(safe-area-inset-top)) 18px 120px}#tm>div{max-width:460px;margin:auto}
+#yes2{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline:22px;max-width:430px;margin:auto;padding:16px;border-radius:30px;background:#16884f;color:#fff;font-weight:700;font-size:18px;box-shadow:0 12px 30px #16884f66}
+</style>
+<script>
+(()=>{
+const W={
+ar:['ثبّت التطبيق على هاتفك','اضغط هنا للتثبيت','التطبيق مثبت','تستخدمه من هاتفك','إن لم تظهر نافذة التثبيت: افتح الموقع في Chrome، ثم من القائمة اختر «تثبيت التطبيق». في آيفون: «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».','قبول الكل','قبل أن تبدأ',
+'هدفنا','التعريف بالإسلام لمن لم يُسلم ولكل من يريد أن يتعلم، بالأحاديث والمقاطع. محتوى التطبيق عن الإسلام، ولا يُجبرك على شيء.',
+'كيفية الاستخدام','تصفح الأقسام من الشريط السفلي، واسحب صور الأحاديث للتقليب، واضغط القلب لحفظ المفضلة، وغيّر اللغة من زر الكوكب.',
+'الخصوصية','إن أنشأت حسابا نحفظ في Supabase بريدك واسمك ومفضلاتك وسجل مشاهدتك، وتتولى Supabase Auth كلمة المرور مشفرة. يحتفظ جهازك برمز الدخول ونسخة للعمل دون إنترنت. لا إعلانات ولا أدوات تحليل. الفيديوهات تفتح في يوتيوب وتخضع لسياسته. يمكنك حذف حسابك من «حسابي».',
+'قوانين الاستخدام','استخدم التطبيق باحترام. المحتوى للتعريف وليس فتوى، فارجع في الأحكام إلى أهل العلم، وتحقق من المصادر المذكورة.'],
+en:['Install the app on your phone','Tap here to install','App installed','You are using it from your phone','If no install window appears: open the site in Chrome and choose “Install app” from the menu. On iPhone: Share, then “Add to Home Screen”.','Accept all','Before you start',
+'Our goal','To introduce Islam to non-Muslims and anyone who wants to learn, through hadiths and videos. The content is about Islam, and nothing is forced on you.',
+'How to use','Browse from the bottom bar, swipe the hadith images, tap the heart to save favorites, and change language with the globe button.',
+'Privacy','If you create an account, your email, name, favorites and viewing history are stored in Supabase; Supabase Auth handles your password, hashed. Your device keeps a sign-in token and an offline copy. No ads or analytics. Videos open in YouTube under its policy. You can delete your account in “My account”.',
+'Rules','Use the app respectfully. The content is an introduction, not a fatwa: ask qualified scholars about rulings and check the cited sources.'],
+fr:['Installez l’application sur votre téléphone','Touchez ici pour installer','Application installée','Vous l’utilisez depuis votre téléphone','Sans fenêtre d’installation : ouvrez le site dans Chrome puis « Installer l’application » dans le menu. Sur iPhone : Partager puis « Sur l’écran d’accueil ».','Tout accepter','Avant de commencer',
+'Notre but','Faire connaître l’islam aux non-musulmans et à toute personne qui veut apprendre, par des hadiths et des vidéos. Le contenu porte sur l’islam, rien ne vous est imposé.',
+'Utilisation','Naviguez avec la barre du bas, faites glisser les images, touchez le cœur pour vos favoris et changez de langue avec le globe.',
+'Confidentialité','Avec un compte, votre e-mail, nom, favoris et historique sont enregistrés dans Supabase ; Supabase Auth gère le mot de passe, haché. L’appareil garde un jeton de connexion et une copie hors ligne. Ni publicité ni analyse. Les vidéos s’ouvrent dans YouTube, selon ses règles. Vous pouvez supprimer le compte dans « Mon compte ».',
+'Règles','Utilisez l’application avec respect. C’est une présentation, non une fatwa : consultez des savants et vérifiez les sources citées.'],
+es:['Instala la app en tu teléfono','Toca aquí para instalar','App instalada','La usas desde tu teléfono','Si no aparece la ventana: abre el sitio en Chrome y elige «Instalar aplicación» en el menú. En iPhone: Compartir y «Añadir a pantalla de inicio».','Aceptar todo','Antes de empezar',
+'Nuestro objetivo','Dar a conocer el islam a no musulmanes y a quien quiera aprender, con hadices y vídeos. El contenido trata del islam y nada se impone.',
+'Cómo usarla','Navega con la barra inferior, desliza las imágenes, toca el corazón para guardar favoritos y cambia de idioma con el globo.',
+'Privacidad','Si creas una cuenta, tu correo, nombre, favoritos e historial se guardan en Supabase; Supabase Auth gestiona la contraseña, cifrada con hash. El dispositivo guarda un token de sesión y una copia sin conexión. Sin anuncios ni analítica. Los vídeos se abren en YouTube según sus normas. Puedes borrar la cuenta en «Mi cuenta».',
+'Normas','Usa la app con respeto. Es una introducción, no una fetua: consulta a los sabios y verifica las fuentes citadas.'],
+it:['Installa l’app sul telefono','Tocca qui per installare','App installata','La usi dal tuo telefono','Se non appare la finestra: apri il sito in Chrome e scegli «Installa app» dal menu. Su iPhone: Condividi e «Aggiungi a Home».','Accetta tutto','Prima di iniziare',
+'Il nostro scopo','Far conoscere l’Islam ai non musulmani e a chi vuole imparare, con hadith e video. I contenuti riguardano l’Islam e nulla viene imposto.',
+'Come si usa','Naviga dalla barra in basso, scorri le immagini, tocca il cuore per i preferiti e cambia lingua con il globo.',
+'Privacy','Con un account, email, nome, preferiti e cronologia sono salvati in Supabase; Supabase Auth gestisce la password, con hash. Il dispositivo conserva un token di accesso e una copia offline. Niente pubblicità né analisi. I video si aprono su YouTube secondo le sue regole. Puoi eliminare l’account in «Il mio account».',
+'Regole','Usa l’app con rispetto. È un’introduzione, non una fatwa: chiedi ai sapienti e verifica le fonti citate.']};
+const w=()=>W[db.lang]||W.ar;
+const flag=v=>{try{if(v!==undefined)localStorage.setItem('ti_inst',v);return localStorage.getItem('ti_inst')=='1'}catch(e){return false}};
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone||flag();
+const card=()=>`<button class="ins" id="ic">${logo(52)}<span><b>${w()[installed()?2:0]}</b><small>${w()[installed()?3:1]}</small></span><i>${installed()?'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>':'<svg class="i dl" viewBox="0 0 24 24"><path class="ar" d="M12 4v10M8 10.500l4 4 4-4"/><path d="M5 16v2a2.500 2.500 0 002.500 2.500h9A2.500 2.500 0 0019 18v-2"/></svg>'}</i></button>`;
+const home=views.home;views.home=()=>home().replace('<button class="tile"',()=>card()+'<button class="tile"');
+function terms(){document.getElementById('tm')?.remove();if(!db.me||db.acc===db.me)return;const x=w(),d=document.createElement('div');d.id='tm';
+d.innerHTML=`<div><div style="display:flex">${globe()}</div><div class="c">${logo(84)}<h1>${x[6]}</h1></div><p></p>${[7,9,11,13].map(k=>`<div class="card"><h2 style="font-size:19px">${x[k]}</h2><p>${x[k+1]}</p></div>`).join('')}</div><button id="yes2">✓ ${x[5]}</button>`;
+document.body.append(d);d.querySelector('#yes2').onclick=()=>{db.acc=db.me;save(false);d.remove();tab='home';show();scrollTo(0,0)}}
+const base=show;show=function(){base();terms()};
+document.addEventListener('click',async e=>{if(!e.target.closest('#ic')||installed())return;const ev=window.bip;
+if(!ev)return modal(`${logo(60)}<p class="mut">${w()[4]}</p><button class="b" data-close>${t('ok')}</button>`);
+window.bip=null;try{ev.prompt();await ev.userChoice}catch(x){}});
+addEventListener('appinstalled',()=>{flag('1');window.bip=null;if(db.me)show()});
+addEventListener('beforeinstallprompt',()=>{flag('0');if(tab=='home'&&db.me&&!document.getElementById('tm'))show()});
+if(db.me)show();
+})();
+</script>
+</body></html>
