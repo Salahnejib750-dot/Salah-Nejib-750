@@ -22,7 +22,7 @@ input{-webkit-user-select:text;user-select:text}
 html,body{min-height:100%;touch-action:pan-y}
 body{background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top)}
 h1,h2{font-family:'Reem Kufi',Tajawal,sans-serif}
-#app{position:relative;max-width:480px;margin:auto;padding:20px 18px 120px}
+#app{position:relative;max-width:480px;margin:auto;padding:20px 18px 136px}
 .c{text-align:center}.mut{color:var(--mut);font-size:14px;margin:4px 0 14px}
 .en{font:500 13px Tajawal,sans-serif;letter-spacing:.12em;color:var(--au);direction:ltr;display:block}
 input{width:100%;padding:14px;margin-bottom:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
@@ -35,7 +35,7 @@ svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .hero{background:linear-gradient(145deg,var(--d),#13825f);border-radius:26px 26px 60px 26px;padding:22px 30px;color:#fff;margin-bottom:16px}
 .tile{display:flex;gap:14px;align-items:center;width:100%;text-align:start;padding:14px;margin-bottom:12px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
 .ic{width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,var(--g),var(--d));display:grid;place-items:center;color:#f3d58c}
-nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:10px;max-width:460px;margin:auto;display:flex;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;padding:8px 4px;box-shadow:0 10px 30px #0a3d3130}
+nav{position:fixed;bottom:calc(26px + env(safe-area-inset-bottom));inset-inline:10px;max-width:460px;margin:auto;display:flex;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;padding:8px 4px;box-shadow:0 10px 30px #0a3d3130}
 nav button{flex:1;min-width:0;font-size:10px;padding:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:4px;overflow-wrap:anywhere;transition:color .25s}
 nav button span{display:grid;place-items:center;width:42px;height:32px;border-radius:16px;transition:background .25s,transform .25s cubic-bezier(.3,1.6,.5,1)}
 nav svg.i{width:23px;height:23px;fill:currentColor;fill-opacity:.13}
@@ -76,7 +76,7 @@ body[data-mode=dark] .frame img{filter:brightness(.86)}
 .em{vertical-align:middle;margin-inline:3px}.av{background:none;padding:0;box-shadow:0 6px 16px #0a3d3130}.av img{display:block;width:100%;height:100%;pointer-events:none}
 .close{position:absolute;top:16px;left:18px;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 4px 12px #0002}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.ctl{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:8px;background:var(--bg);border-radius:50px;border:1px solid var(--line)}
+.ctl{position:sticky;bottom:calc(108px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:8px;background:var(--bg);border-radius:50px;border:1px solid var(--line)}
 .r{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--g);color:var(--g);display:grid;place-items:center}
 .r.p{width:60px;height:60px;background:var(--g);color:#fff}
 .thumb{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:18px;background:radial-gradient(circle at 50% 40%,#1a8a68,var(--d));display:grid;place-items:center;color:#f3d58c}
@@ -277,17 +277,17 @@ const W={
 ar:['ثبّت التطبيق على هاتفك','اضغط هنا للتثبيت','التطبيق مثبت','تستخدمه من هاتفك','إن لم تظهر نافذة التثبيت: افتح الموقع في Chrome، ثم من القائمة اختر «تثبيت التطبيق». في آيفون: «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».','قبول الكل','قبل أن تبدأ',
 'هدفنا','التعريف بالإسلام لمن لم يُسلم ولكل من يريد أن يتعلم، بالأحاديث والمقاطع. محتوى التطبيق عن الإسلام، ولا يُجبرك على شيء.',
 'كيفية الاستخدام','تصفح الأقسام من الشريط السفلي، واسحب صور الأحاديث للتقليب، واضغط القلب لحفظ المفضلة، وغيّر اللغة من زر الكوكب.',
-'الخصوصية','إن أنشأت حسابا نحفظ في Supabase بريدك واسمك ومفضلاتك وسجل مشاهدتك، وتتولى Supabase Auth كلمة المرور مشفرة. يحتفظ جهازك برمز الدخول ونسخة للعمل دون إنترنت. لا إعلانات ولا أدوات تحليل. الفيديوهات تفتح في يوتيوب وتخضع لسياسته. يمكنك حذف حسابك من «حسابي».',
+'الخصوصية','إن أنشأت حسابا نحفظ في Supabase بريدك واسمك ومفضلاتك وسجل مشاهدتك، وتتولى Supabase Auth كلمة المرور مشفرة. يحتفظ جهازك برمز الدخول ونسخة للعمل دون إنترنت. لا إعلانات ولا أدوات تحليل. الفيديوهات تفتح في يوتيوب وتخضع لسياسته.  وتُحفظ أسئلتك وعضويتك في المجتمع، ولا تُنشر الأسئلة إلا بعد المراجعة. وعند انضمامك للمجتمع يظهر اسمك لبقية الأعضاء. يمكنك حذف حسابك من «حسابي».',
 'قوانين الاستخدام','استخدم التطبيق باحترام. المحتوى للتعريف وليس فتوى، فارجع في الأحكام إلى أهل العلم، وتحقق من المصادر المذكورة.'],
 en:['Install the app on your phone','Tap here to install','App installed','You are using it from your phone','If no install window appears: open the site in Chrome and choose “Install app” from the menu. On iPhone: Share, then “Add to Home Screen”.','Accept all','Before you start',
 'Our goal','To introduce Islam to non-Muslims and anyone who wants to learn, through hadiths and videos. The content is about Islam, and nothing is forced on you.',
 'How to use','Browse from the bottom bar, swipe the hadith images, tap the heart to save favorites, and change language with the globe button.',
-'Privacy','If you create an account, your email, name, favorites and viewing history are stored in Supabase; Supabase Auth handles your password, hashed. Your device keeps a sign-in token and an offline copy. No ads or analytics. Videos open in YouTube under its policy. You can delete your account in “My account”.',
+'Privacy','If you create an account, your email, name, favorites and viewing history are stored in Supabase; Supabase Auth handles your password, hashed. Your device keeps a sign-in token and an offline copy. No ads or analytics. Videos open in YouTube under its policy. Your questions and community membership are stored too; questions are published only after review. You can delete your account in “My account”.',
 'Rules','Use the app respectfully. The content is an introduction, not a fatwa: ask qualified scholars about rulings and check the cited sources.'],
 fr:['Installez l’application sur votre téléphone','Touchez ici pour installer','Application installée','Vous l’utilisez depuis votre téléphone','Sans fenêtre d’installation : ouvrez le site dans Chrome puis « Installer l’application » dans le menu. Sur iPhone : Partager puis « Sur l’écran d’accueil ».','Tout accepter','Avant de commencer',
 'Notre but','Faire connaître l’islam aux non-musulmans et à toute personne qui veut apprendre, par des hadiths et des vidéos. Le contenu porte sur l’islam, rien ne vous est imposé.',
 'Utilisation','Naviguez avec la barre du bas, faites glisser les images, touchez le cœur pour vos favoris et changez de langue avec le globe.',
-'Confidentialité','Avec un compte, votre e-mail, nom, favoris et historique sont enregistrés dans Supabase ; Supabase Auth gère le mot de passe, haché. L’appareil garde un jeton de connexion et une copie hors ligne. Ni publicité ni analyse. Les vidéos s’ouvrent dans YouTube, selon ses règles. Vous pouvez supprimer le compte dans « Mon compte ».',
+'Confidentialité','Avec un compte, votre e-mail, nom, favoris et historique sont enregistrés dans Supabase ; Supabase Auth gère le mot de passe, haché. L’appareil garde un jeton de connexion et une copie hors ligne. Ni publicité ni analyse. Les vidéos s’ouvrent dans YouTube, selon ses règles. Vos questions et votre adhésion sont aussi enregistrées ; les questions ne sont publiées qu’après examen. Vous pouvez supprimer le compte dans « Mon compte ».',
 'Règles','Utilisez l’application avec respect. C’est une présentation, non une fatwa : consultez des savants et vérifiez les sources citées.'],
 es:['Instala la app en tu teléfono','Toca aquí para instalar','App instalada','La usas desde tu teléfono','Si no aparece la ventana: abre el sitio en Chrome y elige «Instalar aplicación» en el menú. En iPhone: Compartir y «Añadir a pantalla de inicio».','Aceptar todo','Antes de empezar',
 'Nuestro objetivo','Dar a conocer el islam a no musulmanes y a quien quiera aprender, con hadices y vídeos. El contenido trata del islam y nada se impone.',
@@ -302,7 +302,6 @@ it:['Installa l’app sul telefono','Tocca qui per installare','App installata',
 const w=()=>W[db.lang]||W.ar;
 const APP=['fullscreen','standalone','minimal-ui'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
 const installed=()=>APP;
-if(APP)addEventListener('click',()=>{const r=document.documentElement;if(!document.fullscreenElement)r.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{})},true);
 const card=()=>installed()||!window.bip?'':`<button class="ins" id="ic">${logo(52)}<span><b>${w()[0]}</b><small>${w()[1]}</small></span><i><svg class="i dl" viewBox="0 0 24 24"><path class="ar" d="M12 4v10M8 10.500l4 4 4-4"/><path d="M5 16v2a2.500 2.500 0 002.500 2.500h9A2.500 2.500 0 0019 18v-2"/></svg></i></button>`;
 const home=views.home;views.home=()=>home().replace('<button class="tile"',()=>card()+'<button class="tile"');
 function terms(){document.getElementById('tm')?.remove();if(!db.me||db.acc===db.me)return;const x=w(),d=document.createElement('div');d.id='tm';
@@ -315,4 +314,189 @@ addEventListener('beforeinstallprompt',()=>{if(tab=='home'&&db.me&&!document.get
 if(db.me)show();
 })();
 </script>
+<style>
+body{background:#f0f1f5}body[data-mode=dark]{background:var(--bg)}
+#app{padding:0 14px 96px}
+.hd{margin:0 -14px 14px;background:var(--bg);box-shadow:0 1px 4px #0001}
+.hr{display:flex;align-items:center;gap:8px;padding:14px 12px 8px;direction:rtl}.hr h1{font:700 19px Tajawal;color:var(--g);flex:1;white-space:nowrap;overflow:hidden}
+.hr .globe{margin:0;padding:6px 10px;font-size:13px}.hr .av{width:40px;height:40px;flex:none}@media(max-width:440px){.hr .globe span{display:none}.hr h1{font-size:17px}}
+.rb{width:40px;height:40px;flex:none;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.tb{display:flex;direction:rtl}.tb button{flex:1;padding:8px 0;border-bottom:3px solid transparent}.tb .on{color:var(--g);border-color:var(--g)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:-4px 0 14px;touch-action:auto}.chips button{flex:none;touch-action:auto;border:1px solid var(--line);background:var(--bg);border-radius:30px;padding:8px 15px;font-size:14px}.chips .on{background:var(--g);color:#fff}
+.card,.tile{background:var(--bg);box-shadow:0 2px 8px #0000000f}.tile{border-radius:16px;margin-bottom:14px}.tile .ic{background:#0f6b5214;color:var(--g);border-radius:12px}.tile small{display:block;color:var(--mut)}
+.hero{border-radius:16px 16px 16px 44px;margin:0}.jn{padding:12px;margin-bottom:14px}.jn .b{margin-top:6px}
+.sec{display:block;margin:6px 2px 8px}
+.empty{text-align:center;padding:34px 16px}.empty .ei{width:88px;height:88px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#0f6b5214;color:var(--g)}.empty .ei svg{width:46px;height:46px}.empty p{color:var(--mut);font-size:14px}.empty .b{width:auto;display:inline-block;padding:10px 20px}
+.list{padding:0 14px}.list button{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:13px 0;border-bottom:1px solid var(--line)}.list button:last-child{border:0}.list span{flex:1}.list small{display:block;color:var(--mut);font-size:12px}
+.sw{width:42px;height:24px;border-radius:20px;background:#bbb;position:relative;flex:none!important}.sw:after{content:'';position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff}.sw.on{background:var(--g)}.sw.on:after{right:21px}
+.sh{margin:0 -14px;min-height:62vh;background:radial-gradient(circle at 50% 30%,#146b53,#0a2f25);color:#fff;text-align:center;padding:50px 30px}.sh h2{color:#fff;margin:14px 0 6px}.sh .b{background:#1c8a6c}.sh .o{background:#fff1;border-color:#fff4;color:#fff}
+#sheet{align-self:end}#modal{padding:14px}
+nav{bottom:0;inset-inline:0;max-width:480px;border-radius:0;padding:0 0 calc(14px + env(safe-area-inset-bottom));box-shadow:none;background:var(--bg)}
+nav button{padding-top:6px;border-top:3px solid transparent}nav button.on{border-color:var(--g)}nav button.on span{background:none;color:var(--g);transform:none}
+.ctl{bottom:calc(80px + env(safe-area-inset-bottom))}
+textarea{width:100%;min-height:100px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:12px;font:inherit;-webkit-user-select:text;user-select:text}
+</style>
+<script>
+(()=>{
+const S={join:'انضم إلى المجتمع|Join the community|Rejoindre la communauté',joined:'أنت عضو في المجتمع ✓|You are a member ✓|Vous êtes membre ✓',jt:'انضم إلى مجتمعنا التفاعلي|Join our community|Rejoignez notre communauté',first:'كن من أوائل المنضمين|Be among the first|Soyez parmi les premiers',com:'مجتمع تعرف على الإسلام|Get to Know Islam community|Communauté Découvrir l’Islam',
+d1:'شاهد مقاطع مفيدة وقصيرة|Short useful videos|Courtes vidéos utiles',d2:'من هدي النبي صلى الله عليه وسلم|From the Prophet’s guidance ﷺ|La guidance du Prophète ﷺ',d3:'دروس ومقاطع تعليمية|Lessons and videos|Leçons et vidéos',d4:'اطرح سؤالك واحصل على الإجابة|Ask and get an answer|Posez votre question',
+soon:'سيضاف قريبا|Coming soon|Bientôt disponible',fr1:'طلبات الصداقة|Friend requests|Demandes d’ami',fr2:'اقتراحات|Suggestions|Suggestions',fr3:'أصدقائي|My friends|Mes amis',fr4:'المجتمعات|Communities|Communautés',nof:'لا توجد طلبات صداقة حاليا|No friend requests yet|Aucune demande d’ami',
+noti:'الإشعارات|Notifications|Notifications',non:'لا توجد إشعارات حاليا|No notifications yet|Aucune notification',all:'الكل|All|Tout',mine:'أسئلتي|My questions|Mes questions',q:'هل لديك سؤال؟|Have a question?|Une question ?',ph:'اكتب سؤالك (10 أحرف على الأقل)|Write your question (10+ characters)|Votre question (10 caractères min.)',askb:'طرح سؤال|Ask|Demander',priv:'سؤال خاص / سري|Private question|Question privée',noq:'لا توجد أسئلة منشورة حتى الآن|No published questions yet|Aucune question publiée',
+sent:'وصل سؤالك، وسيظهر بعد المراجعة|Sent. It appears after review|Envoyée, visible après examen',wait:'قيد المراجعة|Under review|En cours d’examen',need:'سجل دخولك بحساب أولا|Please sign in with an account|Connectez-vous avec un compte',err:'تعذر الإرسال، حاول لاحقا|Couldn’t send, try later|Échec, réessayez',
+day:'حديث اليوم|Hadith of the day|Hadith du jour',b1:'البخاري|Bukhari|Boukhari',b2:'مسلم|Muslim|Mouslim',
+u1:'الحساب|Account|Compte',u2:'معلومات الحساب|Account information|Informations du compte',u3:'الخصوصية والأمان|Privacy and security|Confidentialité et sécurité',u4:'لغة التطبيق|App language|Langue',u5:'المظهر الداكن|Dark mode|Mode sombre',u6:'العمل دون إنترنت|Offline use|Hors ligne',u7:'شروط الاستخدام والخصوصية|Terms and privacy|Conditions et confidentialité',off:'الأحاديث محفوظة وتعمل دون إنترنت|Hadiths work offline|Les hadiths marchent hors ligne',
+sh:'مقاطع قصيرة هادفة|Meaningful short videos|Courtes vidéos utiles',new:'أنشئ أول مقطع قصير|Create the first short|Créer la première vidéo',ex:'استكشف المقاطع المقترحة|Explore suggested videos|Vidéos suggérées',mk:'إنشاء|Create|Créer',cir:'حلقات النقاش اليومية|Daily discussion circles|Cercles de discussion',stu:'مدارسة الأحاديث|Hadith study|Étude des hadiths',ev:'مسابقات وفعاليات|Contests and events|Concours et événements'};
+for(const k in S){const[a,e,f]=S[k].split('|');T['s_'+k]=[a,e,f,e,e].join('|')}
+const x=k=>t('s_'+k);
+Object.assign(P,{search:'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l4 4',plus:'M12 5v14M5 12h14',users:'M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7zM2 20a7 6 0 0114 0M17 5a3 3 0 010 6M18 14a6 5 0 014 6',bell:'M6 17V10a6 6 0 0112 0v7l2 1H4zM10 21h4',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 7 0 0116 0',lock:'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3',moon:'M20 14A8 8 0 1110 4a7 7 0 0010 10z',down:'M12 4v11M8 11l4 4 4-4M5 20h14'});
+const card=window.__old=views.home;
+const btn=(a,c,l)=>`<button class="b ${c}" ${a}>${l}</button>`;
+const jbtn=()=>db.joined?.[db.me]?btn('data-s="com"','o',x('joined')):btn('data-s="join"','',x('join'));
+const jcard=()=>`<div class="card jn"><b>${x('jt')}</b><p style="color:var(--mut);font-size:13px">${x('first')}</p>${jbtn()}</div>`;
+const empty=(i,a,more='')=>`<div class="card empty"><div class="ei">${I(i)}</div><b>${a}</b>${more}</div>`;
+const chips=a=>`<div class="chips">${a.map((c,i)=>`<button class="${c[2]||''}" ${c[0]}>${c[1]}</button>`).join('')}</div>`;
+const tile=(a,i,n,d)=>`<button class="tile" ${a}><span class="ic">${I(i)}</span><span><b>${n}</b><small>${d}</small></span></button>`;
+views.home=()=>{const ins=card().match(/<button class="ins"[\s\S]*?<\/button>/)?.[0]||'';return `<div class="card jn"><div class="hero">${logo(52)}<h2 id="hi" style="color:#fff">${t('hi')}</h2><p class="slogan">${t('slogan')} ✨</p></div>${jbtn()}</div>${ins}`+[['rel','d1'],['had','d2'],['learn','d3'],['ask','d4']].map(([k,d])=>tile(`data-t="${k}"`,k,t(k),x(d))).join('')+jcard()+recent()};
+views.com=()=>`<div class="card jn"><div class="hero">${logo(52)}<h2 style="color:#fff">${x('com')}</h2><p>${x('first')}</p></div>${jbtn()}</div>`+[['cir','users'],['stu','had'],['ev','heart']].map(([k,i])=>tile('data-s="soon"',i,x(k),x('soon'))).join('');
+views.fr=()=>chips([['data-s="soon"',x('fr1'),'on'],['data-s="soon"',x('fr2')],['data-s="soon"',x('fr3')],['data-s="com"',x('fr4')]])+empty('users',x('nof'),`<p>${x('soon')}</p>`)+jcard();
+views.noti=()=>chips([['',x('all'),'on']])+`<b class="sec">${x('noti')}</b>`+jcard()+empty('bell',x('non'));
+let mine=false,qs=[],loaded=0;
+async function load(){if(!sb||Date.now()-loaded<5000)return;loaded=Date.now();const{data}=await sb.from('questions').select('*').order('created_at',{ascending:false}).limit(30);if(data){qs=data;if(tab=='ask')show()}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+views.ask=()=>{load();const l=qs.filter(q=>mine?q.user_id==uid:q.approved&&!q.private);return chips([['data-s="all"',x('all'),mine?'':'on'],['data-s="mine"',x('mine'),mine?'on':'']])+`<div class="card"><b>${x('q')}</b>${btn('data-s="ask"','o',x('askb'))}${btn('data-s="askp"','o',x('priv'))}</div>`+jcard()+(l.length?l.map(q=>`<div class="card"><b dir="auto">${esc(q.body)}</b>${q.answer?`<p dir="auto" style="margin-top:8px">${esc(q.answer)}</p><small style="color:var(--g)">✓ ${esc(q.answered_by||'')}</small>`:`<p style="color:var(--mut)">${x('wait')}</p>`}</div>`).join(''):empty('ask',x('noq'),btn('data-s="ask"','',x('askb'))))};
+const hadOld=views.had;
+views.had=()=>chips([['',x('all'),'on'],['data-s="f0"',x('b1')],['data-s="f1"',x('b2')],['data-s="fav"',t('fav')]])+`<div class="card"><b style="color:var(--g)">✨ ${x('day')}</b><p dir="rtl" style="font-size:20px;font-weight:700;margin:8px 0">«إنما بُعثت لأتمم صالح الأخلاق»</p><small dir="rtl" style="display:block">رواه أحمد، والبخاري في «الأدب المفرد»</small></div>`+jcard()+hadOld();
+const relOld=views.rel;let list=false;
+views.rel=()=>list?relOld():`<div class="sh">${logo(100)}<h2>${x('sh')}</h2>${btn('data-s="create"','',x('new'))}${btn('data-s="ex"','o',x('ex'))}</div>`;
+const row=(a,i,n,end='')=>`<button ${a}>${I(i)}<span>${n}</span>${end}</button>`;
+views.set=()=>`<button class="tile" data-t="me"><span class="ic">${I('user')}</span><span><b id="who"></b><small>${t('me')}</small></span></button>`+jcard()+`<b class="sec">${x('u1')}</b><div class="card list">${row('data-t="me"','user',x('u2'))}${row('data-t="me"','lock',x('u3'))}${row('id="lg"','globe',x('u4'))}</div><div class="card list">${row('data-s="dark"','moon',x('u5'),`<i class="sw ${document.body.dataset.mode=='dark'?'on':''}"></i>`)}${row('data-s="off"','down',x('u6'))}${row('data-s="terms"','had',x('u7'))}</div>`+btn('id="out"','o',t('out'));
+const prev=show;show=function(){prev();if(!db.me||tab=='me')return;const a=$('#app'),r=(k,i)=>`<button data-t="${k}" class="${tab==k?'on':''}" aria-label="${k}">${I(i)}</button>`;
+a.insertAdjacentHTML('afterbegin',`<div class="hd"><div class="hr">${av()}${globe()}<button class="rb" data-s="create">${I('plus')}</button><button class="rb" data-s="search">${I('search')}</button><h1>${t('app')}</h1></div><div class="tb">${r('home','home')+r('rel','rel')+r('fr','users')+r('had','had')+r('noti','bell')+r('set','set')}</div></div>`);fill();if(tab=='had')slide(0,true);const w=$('#who');if(w)w.textContent=db.users[db.me]?.n||t('visitor')};
+const soon=()=>alertBox(x('soon'));
+async function join(){if(!uid||!sb)return alertBox(x('need'));const{error}=await sb.from('members').upsert({user_id:uid},{onConflict:'user_id',ignoreDuplicates:true});if(error)return alertBox(x('err'));(db.joined??={})[db.me]=1;save(false);shut();tab='com';show()}
+function askQ(p){if(!uid||!sb)return alertBox(x('need'));modal(`<h2>${x('askb')}</h2><textarea id="qb" maxlength="500" placeholder="${x('ph')}"></textarea><label style="display:flex;gap:8px;margin-top:8px"><input type="checkbox" id="qp" style="width:auto;margin:0" ${p?'checked':''}>${x('priv')}</label>${btn('id="qs"','',x('askb'))}<button class="b o" data-close>${t('close')}</button>`);$('#qs').onclick=async()=>{const body=$('#qb').value.trim();if(body.length<10)return $('#qb').focus();const{error}=await sb.from('questions').insert({body,private:$('#qp').checked});if(error)return alertBox(x('err'));loaded=0;mine=true;alertBox(x('sent'));show()}}
+const pick=l=>modal(`<div class="grid">${l.map(i=>`<button data-j="${i}"><img src="${HADITHS[i].img}" alt=""></button>`).join('')}</div>${btn('data-close','',t('close'))}`);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t=='rel'&&tab=='rel'){list=false;show()}else if(b.dataset.t&&b.dataset.t!='rel')list=false;const s=b.dataset.s;if(!s)return;
+if(s=='join')modal(`<div class="c">${logo(60)}</div><h2>${x('jt')}</h2><p style="color:var(--mut)">${x('first')}</p>${btn('data-s="doj"','',x('join'))}<button class="b o" data-close>${t('close')}</button>`);
+else if(s=='doj')join();else if(s=='com'){tab='com';show()}else if(s=='all'||s=='mine'){mine=s=='mine';show()}else if(s=='ask'||s=='askp')askQ(s=='askp');
+else if(s=='ex'){list=true;show()}else if(s=='f0')pick([0,1,3,8]);else if(s=='f1')pick([1,5,7,10]);else if(s=='fav')index(true);
+else if(s=='dark'){db.theme=document.body.dataset.mode=='dark'?'light':'dark';save();show()}else if(s=='off')alertBox(x('off'));else if(s=='terms'){db.acc=null;show()}
+else if(s=='create'){modal(`<h2>${x('mk')}</h2>${btn('data-s="soon"','',x('new'))}${btn('data-s="ask"','o',x('askb'))}<button class="b o" data-close>${t('close')}</button>`)}else soon()});
+if(db.me)show();
+})();
+</script>
+<style>
+.tb{direction:ltr}
+nav{bottom:calc(18px + env(safe-area-inset-bottom));inset-inline:12px;max-width:456px;border-radius:26px;padding:0 6px 8px;border:1px solid var(--line);box-shadow:0 8px 26px #0a3d3126}
+nav button{border-top:0;padding-top:0}nav button:before{content:'';width:30px;height:4px;border-radius:0 0 6px 6px;background:transparent}nav button.on:before{background:var(--g)}
+.ctl{bottom:calc(100px + env(safe-area-inset-bottom))}#app{padding-bottom:124px}
+.abox{display:flex;gap:8px;margin:10px 0}.abox .av{flex:none;width:46px;height:46px;padding:0}.empty .b{display:block;margin:14px auto 0}.abox button:not(.av){flex:1;background:var(--card);border-radius:12px;padding:12px;text-align:start;color:var(--mut)}
+.mini{display:flex;gap:8px}.mini button{flex:1;font-size:12px;background:var(--card);border-radius:10px;padding:9px 2px}
+</style>
+<script>
+(()=>{
+const F={home:'M12 2.500l10 8.500V21a1 1 0 01-1 1h-6v-6H9v6H3a1 1 0 01-1-1V11z',rel:'M4 3h16a2 2 0 012 2v11a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2zM10 7v7l6-3.500zM7 20h10v1.800H7z',fr:'M9 11.500a4 4 0 100-8 4 4 0 000 8zM1.500 20c0-9 15-9 15 0zM17 11a3.200 3.200 0 100-6.400 3.200 3.200 0 000 6.400zM18 20h4.500c0-6-3.500-8-6.500-7 1.500 1.500 2 4 2 7z',had:'M11 6C8 3.500 5 3.500 2 4.500V19c3-1 6-.800 9 1.200zM13 6c3-2.500 6-2.500 9-1.500V19c-3-1-6-.800-9 1.200z',noti:'M5 17v-7a7 7 0 0114 0v7l2 2H3zM9.500 20h5a2.500 2.500 0 01-5 0z',set:'M10 2h4l.6 2.800 1.700 1 2.700-.9 2 3.500-2.100 1.900v2l2.100 1.900-2 3.500-2.700-.9-1.700 1L14 22h-4l-.6-2.800-1.700-1-2.700.9-2-3.500 2.100-1.900v-2L3 9.800l2-3.500 2.700.9 1.700-1zM12 9a3 3 0 100 6 3 3 0 000-6z',learn:'M12 3l11 5-11 5L1 8zM5.500 12v5c3.500 3.500 9.500 3.500 13 0v-5L12 15z',ask:'M12 2a10 9.500 0 11-4.500 18L2 22l2-5A9.500 9.500 0 0112 2zM11 15h2v2h-2zM8.500 9h2c0-2 3-2 3 0 0 1.500-2.500 1.500-2.500 4h2c0-1.800 2.500-2 2.500-4 0-4-7-4-7 0z'};
+P.rel='M4 4h16v13H4zM10 8v5l5-2.500zM8 21h8';
+function icons(){document.querySelectorAll('.tb button,nav button').forEach(b=>{if(!b.classList.contains('on'))return;const k=b.dataset.t,h=b.querySelector('span')||b;h.innerHTML=`<svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="${F[k]}"/></svg>`});
+document.querySelectorAll('nav button:not(.on) span').forEach(s=>s.innerHTML=I(s.parentNode.dataset.t))}
+const S={f1:'الفتاوى الشائعة|Popular|Populaires',f2:'أحدث الأسئلة|Latest|Récentes',f3:'العلماء والمفتون|Scholars|Savants',box:'اطرح سؤالك هنا ليجيبك أهل العلم…|Ask your question here…|Posez votre question…',
+n1:'غير المقروءة|Unread|Non lues',n2:'الردود والنقاشات|Replies|Réponses',n3:'أحاديث ودروس|Lessons|Leçons',n4:'المجتمع|Community|Communauté',read:'تحديد الكل كمقروء|Mark all read|Tout marquer lu',
+c1:'التفضيلات|Preferences|Préférences',c2:'الخصوصية|Privacy|Confidentialité',c3:'المساعدة والدعم|Help|Aide',grp:'مجموعات مقترحة|Suggested groups|Groupes suggérés',nog:'لا توجد مجموعات مقترحة بعد|No suggested groups yet|Aucun groupe suggéré',now:'انضم الآن|Join now|Rejoindre'};
+for(const k in S){const[a,e,f]=S[k].split('|');T['m_'+k]=[a,e,f,e,e].join('|')}
+const x=k=>t('m_'+k);
+const chips=(a,d='data-s="soon"')=>`<div class="chips">${a.map((c,i)=>`<button ${i?d:''} class="${i?'':'on'}">${c}</button>`).join('')}</div>`;
+const prev=show;show=function(){prev();if(!db.me||tab=='me')return;const a=$('#app'),hd=a.querySelector('.hd');if(!hd)return;
+const after=h=>hd.insertAdjacentHTML('afterend',h),end=h=>a.insertAdjacentHTML('beforeend',h);
+if(tab=='ask'){const c=a.querySelector('.chips');c.insertAdjacentHTML('beforeend',['f1','f2','f3'].map(k=>`<button data-s="soon">${x(k)}</button>`).join(''));const q=c.nextElementSibling;q.innerHTML=`<b>${t('s_q')}</b><div class="abox">${av()}<button data-s="ask">${x('box')}</button></div><div class="mini"><button data-s="ask">✎ ${t('s_askb')}</button><button data-s="askp">🔒 ${t('s_priv')}</button><button data-s="soon">? ${x('f1')}</button></div>`;fill()}
+if(tab=='noti'){a.querySelector('.chips').remove();after(chips([t('s_all'),x('n1'),x('n2'),x('n3'),x('n4')]));a.querySelector('.sec').insertAdjacentHTML('beforeend',`<button data-s="soon" style="float:left;color:var(--g);font-size:13px">✓✓ ${x('read')}</button>`)}
+if(tab=='set')after(chips([t('s_u1'),x('c1'),t('s_noti'),x('c2'),x('c3')]));
+if(tab=='fr')end(`<b class="sec">${x('grp')}</b><div class="card empty"><div class="ei">${I('had')}</div><b>${x('nog')}</b></div>`);
+if(tab=='home'&&!db.joined?.[db.me]){const j=[...a.querySelectorAll('.jn')].pop();j.innerHTML=`<b>${t('s_jt')}</b><div style="display:flex;align-items:center;gap:8px;margin-top:10px"><span style="flex:1;color:var(--mut);font-size:13px">${t('s_first')}</span><button class="b" style="width:auto;margin:0;padding:9px 18px" data-s="join">${x('now')}</button></div>`}
+icons();if(tab=='ask'){const b=a.querySelector('.tb [data-t=rel]');b.classList.add('on');b.innerHTML=`<svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="${F.ask}"/></svg>`}};
+if(db.me)show();
+})();
+</script>
+<style>
+html{scroll-behavior:smooth}.chips{scroll-behavior:smooth;scrollbar-width:none}
+nav{bottom:calc(22px + env(safe-area-inset-bottom))}
+.pr{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.pr:last-child{border:0}.pr b{flex:1;min-width:0;overflow-wrap:anywhere}
+.pr i{font-style:normal;width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--g);color:#fff;font-weight:700;font-size:19px}
+.pr button{border-radius:10px;padding:8px 12px;font-size:14px;background:var(--card)}.pr .p{background:var(--g);color:#fff}
+</style>
+<script>
+(()=>{
+const S={req:'طلبات الصداقة|Friend requests|Demandes',sug:'أشخاص قد تعرفهم|People|Suggestions',mine:'أصدقائي|My friends|Mes amis',ok:'تأكيد|Confirm|Confirmer',no:'حذف|Delete|Supprimer',add:'إضافة صديق|Add friend|Ajouter',sent:'تم الإرسال|Sent|Envoyée',rm:'إزالة|Remove|Retirer',rep:'إبلاغ|Report|Signaler',none:'لا يوجد أحد هنا بعد|Nobody here yet|Personne pour l’instant',
+joinf:'انضم إلى المجتمع ليظهر اسمك للأعضاء وتضيف أصدقاء|Join to show your name to members and add friends|Rejoignez pour apparaître et ajouter des amis',newr:'أرسل لك طلب صداقة|sent you a friend request|vous a envoyé une demande',acc:'قبل طلب صداقتك|accepted your request|a accepté votre demande',
+find:'ابحث عن حديث أو فيديو أو شخص|Search hadiths, videos, people|Hadiths, vidéos, personnes',nores:'لا توجد نتائج|No results|Aucun résultat',
+pt:'أذونات التطبيق|App permissions|Autorisations',pd:'الإشعارات لتنبيهك بطلبات الصداقة، والكاميرا والمايك لميزة المقاطع القادمة. لا يسجل التطبيق شيئا الآن.|Notifications for friend requests; camera and mic for the upcoming shorts. Nothing is recorded now.|Notifications pour les demandes ; caméra et micro pour les vidéos à venir. Rien n’est enregistré.',allow:'السماح|Allow|Autoriser',later:'لاحقا|Later|Plus tard',on:'مفعلة|On|Activées',off:'غير مفعلة|Off|Désactivées',
+al:'تنبيهات طلبات الصداقة|Friend request alerts|Alertes de demandes',leave:'مغادرة المجتمع وإخفاء اسمي|Leave community and hide my name|Quitter et masquer mon nom',
+h1:'كيف أضيف صديقا؟ انضم إلى المجتمع ثم افتح صفحة الأشخاص.|Add friends: join the community, then open People.|Rejoignez la communauté puis ouvrez Personnes.',h2:'متى يظهر سؤالي؟ بعد مراجعته.|Questions appear after review.|Les questions paraissent après examen.',help:'اكتب مشكلتك أو اقتراحك|Describe a problem or idea|Problème ou idée',send:'إرسال|Send|Envoyer',thx:'وصلتنا رسالتك|Received, thank you|Bien reçu'};
+for(const k in S){const[a,e,f]=S[k].split('|');T['n_'+k]=[a,e,f,e,e].join('|')}
+const x=k=>t('n_'+k),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+let M=[],Fr=[],stamp='',at=0,who='',ft='req',st=0;
+const nm=id=>M.find(m=>m.user_id==id)?.name||'…';
+async function pull(force){if(!sb||!uid||!navigator.onLine||(!force&&who==uid&&Date.now()-at<8000))return;at=Date.now();who=uid;
+const[a,b]=await Promise.all([sb.from('members').select('user_id,name').limit(200),sb.from('friends').select('*')]);if(a.error||b.error)return;
+const me=a.data.find(m=>m.user_id==uid);if(me){(db.joined??={})[db.me]=1;const n=db.users[db.me]?.n;if(n&&me.name!=n){me.name=n.slice(0,30);await sb.from('members').update({name:me.name}).eq('user_id',uid)}}
+M=a.data;Fr=b.data;const s=JSON.stringify([uid,M,Fr]);if(s==stamp)return;stamp=s;
+const inc=Fr.filter(f=>f.to_id==uid&&!f.accepted),seen=(db.seen??={})[db.me]??=[];
+for(const f of inc)if(!seen.includes(f.from_id)){seen.push(f.from_id);if(!db.quiet&&window.Notification?.permission=='granted')navigator.serviceWorker?.ready.then(r=>r.showNotification(t('app'),{body:nm(f.from_id)+' '+x('newr'),icon:'icon-192.png'}))}
+save(false);if(['fr','noti','home'].includes(tab)&&$('#modal').style.display!='grid')show()}
+setInterval(()=>{if(!document.hidden)pull()},30000);
+const row=(id,btns,sub='')=>`<div class="pr"><i>${esc([...nm(id)][0]||'?')}</i><b>${esc(nm(id))}${sub?`<small style="display:block;color:var(--mut)">${sub}</small>`:''}</b>${btns}</div>`;
+const b=(a,id,l,c='')=>`<button class="${c}" data-g="${a}" data-id="${id}">${l}</button>`;
+const rq=f=>row(f.from_id,b('ok',f.from_id,x('ok'),'p')+b('del',f.from_id,x('no')));
+views.fr=()=>{pull();const inc=Fr.filter(f=>f.to_id==uid&&!f.accepted),fr=Fr.filter(f=>f.accepted).map(f=>f.from_id==uid?f.to_id:f.from_id),used=Fr.flatMap(f=>[f.from_id,f.to_id]);
+const sug=M.filter(m=>m.user_id!=uid&&m.name&&!used.includes(m.user_id)),out=Fr.filter(f=>f.from_id==uid&&!f.accepted);
+const l=ft=='req'?inc.map(rq):ft=='sug'?sug.map(m=>row(m.user_id,b('add',m.user_id,x('add'),'p')+b('rep',m.user_id,x('rep')))).concat(out.map(f=>row(f.to_id,b('del',f.to_id,x('sent'))))):fr.map(id=>row(id,b('del',id,x('rm'))+b('rep',id,x('rep'))));
+return `<div class="chips">${['req','sug','mine'].map(k=>`<button data-g="tab" data-id="${k}" class="${ft==k?'on':''}">${x(k)}</button>`).join('')}</div>`+(!db.joined?.[db.me]?`<div class="card c"><p>${x('joinf')}</p><button class="b" data-s="join">${t('s_join')}</button></div>`:`<b class="sec">${x(ft)} (${l.length})</b><div class="card">${l.join('')||`<p class="c" style="color:var(--mut)">${x('none')}</p>`}</div>`)};
+views.noti=()=>{pull();const l=Fr.filter(f=>f.to_id==uid&&!f.accepted).map(f=>row(f.from_id,b('ok',f.from_id,x('ok'),'p')+b('del',f.from_id,x('no')),x('newr'))).concat(Fr.filter(f=>f.from_id==uid&&f.accepted).map(f=>row(f.to_id,'',x('acc'))));
+return `<div class="chips"></div><b class="sec">${t('s_noti')}</b><div class="card">${l.join('')||`<div class="c"><div class="empty"><div class="ei">${I('bell')}</div><b>${t('s_non')}</b></div></div>`}</div>`};
+const li=(a,i,n,end='')=>`<button ${a}>${I(i)}<span>${n}</span>${end}</button>`,sw=v=>`<i class="sw ${v?'on':''}"></i>`;
+const perm=()=>window.Notification?.permission=='granted';
+views.set=()=>{const member=db.joined?.[db.me],account=!!db.users[db.me],red='class="dz"';
+const sec=[[t('s_u1'),'user',li('data-t="me"','user',t('s_u2'))+li('data-t="me"','lock',t('chpw'))],
+[t('m_c1'),'set',li('id="lg"','globe',t('s_u4'))+`<div class="seg" style="padding:10px 0">${['light','dark','auto'].map(k=>`<button data-th="${k}" class="${db.theme==k?'on':''}">${t(k)}</button>`).join('')}</div>`],
+[t('s_noti'),'bell',li('data-g="perm"','bell',t('s_noti'),`<small style="flex:none">${x(perm()?'on':'off')}</small>`)+li('data-g="quiet"','users',x('al'),sw(!db.quiet))],
+[t('m_c2'),'lock',li('data-g="perm"','lock',x('pt'))+li('data-s="terms"','had',t('s_u7'))+(member?li('data-g="leave"','users',x('leave')):'')]];
+return `<button class="tile" data-t="me"><span class="ic">${I('user')}</span><span><b id="who"></b><small>${t('me')}</small></span></button>`+sec.map(([n,i,rows])=>`<span class="pill">${I(i)}${n}</span><div class="card list">${rows}</div>`).join('')+`<span class="pill">${I('ask')}${t('m_c3')}</span><div class="card"><p>${x('h1')}</p><p style="margin:8px 0">${x('h2')}</p><textarea id="hm" maxlength="500" placeholder="${x('help')}"></textarea><button class="b" data-g="send">${x('send')}</button></div><div class="card list">${li('id="out" '+red,'out',t('out'))}${account?li('data-t="me" '+red,'x',t('delacc')):''}</div>`};
+const prev=show;show=function(){prev();if(tab=='set')document.querySelectorAll('.chips:not(.nx)').forEach(c=>c.remove());if(db.me&&db.acc===db.me&&!db.perm){db.perm=1;save(false);ask()}};
+function ask(){modal(`${logo(60)}<h2>${x('pt')}</h2><p style="color:var(--mut)">${x('pd')}</p><button class="b" data-g="allow">${x('allow')}</button><button class="b o" data-close>${x('later')}</button>`)}
+async function allow(){shut();try{await window.Notification?.requestPermission()}catch(e){}for(const c of [{audio:true},{video:true}])try{(await navigator.mediaDevices.getUserMedia(c)).getTracks().forEach(k=>k.stop())}catch(e){}if(tab=='set')show()}
+const HK=['التوبة الاعتراف','حاجة أخيه','يا ابن آدم المغفرة','اتقوا النار تمرة','صلة الرحم الخلق الجوار','القرآن','القلب الشاكر الذكر','الوضوء الصلاة الخشوع','الصدقة','الصيام أيام البيض','القلوب الدعاء','الصدقة المسكين الرحم','تبليغ الحديث'];
+const norm=s=>s.toLowerCase().replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+function search(){modal(`<input id="sq" type="search" placeholder="${x('find')}"><div id="sr" style="max-height:55vh;overflow:auto;text-align:start"></div><button class="b o" data-close>${t('close')}</button>`);pull();$('#sq').focus();
+$('#sq').oninput=e=>{const q=norm(e.target.value.trim());if(!q)return $('#sr').innerHTML='';
+const h=HK.map((k,i)=>norm(k).includes(q)?`<div class="pr"><b>${HK[i]}</b><button class="p" data-j="${i}">${t('had')}</button></div>`:'').join('');
+const v=RELIGIOUS.filter(v=>norm(T[v.title]||'').includes(q)).map(v=>`<div class="pr"><b>${t(v.title)}</b><a href="https://youtu.be/${v.yt}" target="_blank" rel="noopener">▶</a></div>`).join('');
+const p=M.filter(m=>m.user_id!=uid&&norm(m.name).includes(q)).map(m=>row(m.user_id,b('add',m.user_id,x('add'),'p'))).join('');
+$('#sr').innerHTML=h+v+p||`<p class="c">${x('nores')}</p>`}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-s=search]')){e.stopImmediatePropagation();search()}},true);
+document.addEventListener('click',async e=>{const el=e.target.closest('[data-g]');if(!el)return;const{g:f,id}=el.dataset;
+if(f=='tab'){ft=id;return show()}if(f=='st'){st=+id;return show()}if(f=='allow')return allow();if(f=='perm')return ask();if(f=='quiet'){db.quiet=!db.quiet;save(false);return show()}
+if(!sb||!uid)return alertBox(t('s_need'));let r;
+if(f=='add')r=await sb.from('friends').insert({to_id:id});
+else if(f=='ok')r=await sb.from('friends').update({accepted:true}).eq('from_id',id).eq('to_id',uid);
+else if(f=='del')r=await sb.from('friends').delete().or(`and(from_id.eq.${uid},to_id.eq.${id}),and(from_id.eq.${id},to_id.eq.${uid})`);
+else if(f=='rep')r=await sb.from('reports').insert({target:id,note:'user: '+nm(id)});
+else if(f=='send'){const note=$('#hm').value.trim();if(!note)return;r=await sb.from('reports').insert({note})}
+else if(f=='leave'){r=await sb.from('members').delete().eq('user_id',uid);if(!r.error)delete db.joined[db.me]}
+if(r.error)return alertBox(t('s_err'));if(f=='rep'||f=='send')return alertBox(x('thx'));shut();await pull(true);show()});
+let sx,sy;const order=['home','rel','fr','had','noti','set'];
+addEventListener('touchstart',e=>{sx=e.target.closest('.frame,.chips,.hs,input,textarea,#modal,#tm')?null:e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const i=order.indexOf(tab);if(sx==null||i<0||!db.me)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)<90||Math.abs(e.changedTouches[0].clientY-sy)>50)return;const n=order[i+(dx<0?1:-1)];if(n){tab=n;show();scrollTo(0,0)}},{passive:true});
+if(db.me)show();
+})();
+</script>
+<style>
+.hd{border-radius:0 0 28px 28px;box-shadow:0 6px 20px #0a3d3118;overflow:hidden}
+.pill{display:inline-flex;align-items:center;gap:8px;margin:4px 0 8px;padding:9px 18px;border-radius:30px;background:var(--g);color:#fff;font-weight:700;font-size:15px}.pill svg.i{width:19px;height:19px}
+.card,.tile{border-radius:22px}.list .dz{color:var(--red)}.list .seg button,.list .seg button:last-child{justify-content:center;flex:1;width:auto;padding:10px;border:1px solid var(--line)}
+#app.enter{animation:none}#app.enter>:not(.hd){animation:in .5s cubic-bezier(.22,.8,.24,1) both}
+.tb button,nav button,.tile,.list button,.chips button,.b,.rb{transition:transform .25s cubic-bezier(.22,.8,.24,1),color .3s,background-color .3s,border-color .3s}
+.tile:active,.list button:active{transform:scale(.975)}
+.box{animation:pop .42s cubic-bezier(.22,.9,.3,1.1)}
+@media(prefers-reduced-motion:reduce){#app.enter>*,.box{animation:none!important}}
+</style>
+<script>P.out='M10 4H5v16h5M15 8l4 4-4 4M19 12H9';</script>
 </body></html>
