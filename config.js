@@ -1,2 +1,2 @@
-// ضع رابط المشروع الجديد ومفتاحه العام (publishable). لا تضع مفتاح secret أبدا
-window.CFG={url:'PUT_NEW_PROJECT_URL',key:'PUT_NEW_PUBLISHABLE_KEY'};
+// المفتاح العام (publishable) آمن هنا. لا تضع أبدا مفتاح secret
+window.CFG={url:'https://wdukbhwdmicoyzcgnokw.supabase.co',key:'sb_publishable_I3we99i_tRYsl1agJbndCg_QP031cMg'};
